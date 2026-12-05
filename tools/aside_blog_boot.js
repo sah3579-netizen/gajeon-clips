@@ -147,3 +147,70 @@ globalThis.processFolder = async function(repo, folder, blog){
   return {folder, status: (v&&v.ok&&!err)?'saved-ok':'saved-check', verify: v, publish: pub, err, saved};
 };
 console.log('boot ok');
+
+// ===== 12/05 v2: paste-only writing, safe links, publish via DOM (works with hidden agent window) =====
+globalThis.pasteTitle = async function(t){ await page.locator('.se-documentTitle .se-text-paragraph').first().click(); await pasteH('<span>'+esc2(t)+'</span>', t); };
+globalThis.writeBodyV2 = async function(P){
+  const segs = P.md.split(/^!\[[^\]]*\]\((.+?)\)\s*$/m);
+  await pasteTitle(P.title);
+  await page.locator('.se-component.se-text .se-text-paragraph').first().click();
+  let afterPaste = false;
+  if (segs[0].trim()) { await pasteH(blockHtml(segs[0], segs.length===1), segs[0]); afterPaste = true; }
+  for (let i=1;i<segs.length;i++){
+    if (i%2===0){ if (!segs[i].trim()) continue; await focusEnd(); await pasteH(blockHtml(segs[i], i===segs.length-1), segs[i]); afterPaste = true; }
+    else { if (!afterPaste) await focusEnd(); afterPaste = false;
+      if (/\.mp4$/i.test(segs[i])) await addVid(path.join(P.dir, segs[i]), P.title); else await addImg2(path.join(P.dir, segs[i])); }
+  }
+  await alignLeft();
+};
+globalThis.paraEnds = async function(pred){ return page.evaluate((pred)=>{ const f=new Function('t','return '+pred); const p=[...document.querySelectorAll('.se-component.se-text .se-text-paragraph')].filter(e=>f(e.innerText.replace(/​/g,'').trim())).pop(); if(!p) return null; p.scrollIntoView({block:'center'}); const sp=[...p.querySelectorAll('span')].filter(s=>s.textContent.replace(/​/g,'').length&&!s.querySelector('span')); return sp.map(s=>{ const t=s.firstChild; const b=document.createRange(); b.setStart(t,t.data.length-1); b.setEnd(t,t.data.length); const B=b.getBoundingClientRect(); return [B.right-1, B.top+B.height/2]; }); }, pred); };
+globalThis.insLink = async function(url){ await page.locator('button.se-link-toolbar-button').last().click(); const ip=page.locator('input.se-custom-layer-link-input'); await ip.waitFor({state:'visible', timeout:5000}); await ip.fill(url); await ip.press('Enter'); await sleep(1000); };
+// link the last `text` chars at the end of the paragraph matching pred (caret click + Shift+ArrowLeft)
+globalThis.linkTailOf = async function(pred, text, url){ const ps=await paraEnds(pred); if(!ps) throw new Error('para not found for link: '+text); const a=ps[ps.length-1]; await page.mouse.click(a[0],a[1]); await sleep(300); await page.keyboard.down('Shift'); for(let k=0;k<[...text].length;k++) await page.keyboard.press('ArrowLeft'); await page.keyboard.up('Shift'); await insLink(url); };
+// whole line whose text equals its url: insert linked copy at end, then delete the plain copy
+globalThis.linkUrlOnly = async function(url){ const pred='t==='+JSON.stringify(url); let ps=await paraEnds(pred); if(!ps) throw new Error('url line not found'); await page.mouse.click(ps[ps.length-1][0], ps[ps.length-1][1]); await sleep(300); await insLink(url); ps=await paraEnds('t.startsWith('+JSON.stringify(url)+')'); await page.mouse.click(ps[0][0], ps[0][1]); await sleep(300); for(let k=0;k<url.length;k++) await page.keyboard.press('Backspace'); await sleep(600); };
+// all links in md: whole lines and links at the end of a line
+globalThis.applyLinksV2 = async function(P){
+  for (const line of P.md.split('\n')) {
+    const m = line.match(/\[([^\]]+)\]\((https?:[^)]+)\)\s*$/); if (!m) continue;
+    const full = plain(line).trim();
+    if (/^\[[^\]]+\]\(https?:[^)]+\)\s*$/.test(line.trim()) && m[1]===m[2]) await linkUrlOnly(m[2]);
+    else await linkTailOf('t==='+JSON.stringify(full), m[1], m[2]);
+  }
+};
+globalThis.countMdLinks = P => [...P.md.matchAll(/\[([^\]]+)\]\((https?:[^)]+)\)/g)].length;
+// publish panel via DOM. when = 'now' or 'HH:MM' (today). Returns state; clicks 발행 only if everything matches.
+globalThis.publishV2 = async function(P, when){
+  const L = () => document.querySelector('.layer_popup__VVWW8');
+  if (!(await page.evaluate(()=>!!document.querySelector('.layer_popup__VVWW8 input[placeholder*="태그 입력"]')))) { await page.locator('button.publish_btn__v_kS9').click(); await sleep(1200); }
+  await page.evaluate(()=>document.querySelector('.layer_popup__VVWW8 [aria-label="카테고리 목록 버튼"]').click()); await sleep(900);
+  await page.evaluate((cat)=>{ const l=document.querySelector('.layer_popup__VVWW8'); const lab=[...l.querySelectorAll('label')].find(x=>x.textContent.replace('하위 카테고리','').trim()===cat); if(lab) lab.click(); }, P.cfg['카테고리']); await sleep(500);
+  const tp = await page.evaluate(()=>document.querySelector('.layer_popup__VVWW8 [aria-label="주제 목록 버튼"]').textContent);
+  if (!tp.includes(P.cfg['주제'])) { await page.evaluate(()=>document.querySelector('.layer_popup__VVWW8 [aria-label="주제 목록 버튼"]').click()); await sleep(900);
+    await page.evaluate((t)=>{ const lab=[...document.querySelectorAll('label')].find(e=>e.textContent.trim()===t); if(lab){ lab.click(); [...document.querySelectorAll('button')].filter(b=>b.textContent.trim()==='확인').pop().click(); } }, P.cfg['주제']); await sleep(700); }
+  await page.evaluate(async (tags)=>{ const inp=document.querySelector('input[placeholder*="태그 입력"]'); const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set; const have=(document.querySelector('.layer_popup__VVWW8').textContent.match(/태그 편집(#[^발]*)/)||['',''])[1];
+    for (const t of tags){ if (have.includes('#'+t+'#') || have.endsWith('#'+t)) continue; inp.focus(); setter.call(inp,t); inp.dispatchEvent(new Event('input',{bubbles:true})); for (const type of ['keydown','keypress','keyup']) inp.dispatchEvent(new KeyboardEvent(type,{key:'Enter',code:'Enter',keyCode:13,which:13,bubbles:true})); await new Promise(r=>setTimeout(r,300)); } }, P.tags);
+  await page.evaluate(()=>{ const l=document.querySelector('.layer_popup__VVWW8'); if(!document.querySelector('#open_public').checked) l.querySelector('label[for="open_public"]').click(); for (const name of ['댓글허용','공감허용','검색허용']) { const lab=[...l.querySelectorAll('label')].find(x=>x.textContent.trim()===name); const c=lab&&document.getElementById(lab.getAttribute('for')); if(c&&!c.checked) lab.click(); } });
+  if (when !== 'now') { const [h,m]=when.split(':'); await page.evaluate(()=>{ const l=document.querySelector('.layer_popup__VVWW8'); const lab=[...l.querySelectorAll('label')].find(x=>x.textContent.trim()==='예약'); if(lab) lab.click(); }); await sleep(800);
+    await page.evaluate(({h,m})=>{ const set=(sel,v)=>{ const e=document.querySelector(sel); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(e,v); e.dispatchEvent(new Event('change',{bubbles:true})); }; set('select[class*="hour_option"]',h); set('select[class*="minute_option"]',m); }, {h,m}); await sleep(500); }
+  const st = await page.evaluate(()=>{ const l=document.querySelector('.layer_popup__VVWW8'); const t=l.textContent; const rad=n=>[...l.querySelectorAll('input[type=radio]')].find(r=>l.querySelector('label[for="'+r.id+'"]')?.textContent.trim()===n)?.checked; return {cat:l.querySelector('[aria-label="카테고리 목록 버튼"]').textContent.replace('하위 카테고리','').trim(), topic:l.querySelector('[aria-label="주제 목록 버튼"]').textContent, tags:((t.match(/태그 편집(#[^발]*)/)||[])[1]||'').split('#').filter(Boolean), pub:document.querySelector('#open_public').checked, now:rad('현재'), resv:rad('예약'), h:l.querySelector('select[class*="hour_option"]')?.value, m:l.querySelector('select[class*="minute_option"]')?.value}; });
+  const want = when==='now' ? st.now : (st.resv && (st.h+':'+st.m)===when);
+  const ok = st.cat===P.cfg['카테고리'] && st.topic.includes(P.cfg['주제']) && st.pub && want && P.tags.every(t=>st.tags.includes(t));
+  if (!ok) return {ok:false, st};
+  await page.evaluate(()=>{ const l=document.querySelector('.layer_popup__VVWW8'); [...l.querySelectorAll('button')].filter(b=>b.textContent.trim()==='발행').pop().click(); });
+  await sleep(7000); const url = page.url(); return {ok: /PostView|PostList/.test(url), url, st};
+};
+// one fresh post per Aside run: open editor → write → links → verify → publish. On any failure: save draft (never leave unsaved).
+globalThis.postOne = async function(repo, folder, blog, when){
+  const P = await fetchPost(repo, folder);
+  const e = await openEditor(blog); if (e!=='ok') { await closeTab(page).catch(()=>{}); return {folder, status:e}; }
+  let v=null, pub=null, err=null;
+  try { await writeBodyV2(P); await applyLinksV2(P); v = await verify(P);
+    const linksOk = v.links.length===countMdLinks(P);
+    if (v.titleOk && !v.diffs.length && linksOk && v.imgs===P.files.filter(f=>!/\.mp4$/i.test(f)).length && v.vids===P.files.filter(f=>/\.mp4$/i.test(f)).length) pub = await publishV2(P, when);
+    else err = 'verify failed';
+  } catch(x){ err = String(x).slice(0,200); }
+  if (!pub || !pub.ok) { const saved = await saveDraft().catch(x=>'SAVE ERR '+String(x).slice(0,80)); return {folder, status:'saved-draft', err, verify:v, pub, saved}; }
+  return {folder, status:'published', url:pub.url, when, verify:{lines:v.lines, imgs:v.imgs, vids:v.vids, links:v.links.length}};
+};
+console.log('boot v2 ok');
