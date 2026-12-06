@@ -166,7 +166,7 @@ globalThis.writeBodyV2 = async function(P){
 globalThis.paraEnds = async function(pred){ return page.evaluate((pred)=>{ const f=new Function('t','return '+pred); const p=[...document.querySelectorAll('.se-component.se-text .se-text-paragraph')].filter(e=>f(e.innerText.replace(/​/g,'').trim())).pop(); if(!p) return null; p.scrollIntoView({block:'center'}); const sp=[...p.querySelectorAll('span')].filter(s=>s.textContent.replace(/​/g,'').length&&!s.querySelector('span')); return sp.map(s=>{ const t=s.firstChild; const b=document.createRange(); b.setStart(t,t.data.length-1); b.setEnd(t,t.data.length); const B=b.getBoundingClientRect(); return [B.right-1, B.top+B.height/2]; }); }, pred); };
 globalThis.insLink = async function(url){ await page.locator('button.se-link-toolbar-button').last().click(); const ip=page.locator('input.se-custom-layer-link-input'); await ip.waitFor({state:'visible', timeout:5000}); await ip.fill(url); await ip.press('Enter'); await sleep(1000); };
 // link the last `text` chars at the end of the paragraph matching pred (caret click + Shift+ArrowLeft)
-globalThis.linkTailOf = async function(pred, text, url){ const ps=await paraEnds(pred); if(!ps) throw new Error('para not found for link: '+text); const a=ps[ps.length-1]; await page.mouse.click(a[0],a[1]); await sleep(300); await page.keyboard.down('Shift'); for(let k=0;k<[...text].length;k++) await page.keyboard.press('ArrowLeft'); await page.keyboard.up('Shift'); await insLink(url); };
+globalThis.linkTailOf = async function(pred, text, url){ await paraEnds(pred); await sleep(900); const ps=await paraEnds(pred); if(!ps) throw new Error('para not found for link: '+text); const a=ps[ps.length-1]; await page.mouse.click(a[0],a[1]); await sleep(300); await page.keyboard.down('Shift'); for(let k=0;k<[...text].length;k++) await page.keyboard.press('ArrowLeft'); await page.keyboard.up('Shift'); await insLink(url); };
 // whole line whose text equals its url: insert linked copy at end, then delete the plain copy
 globalThis.linkUrlOnly = async function(url){ const pred='t==='+JSON.stringify(url); let ps=await paraEnds(pred); if(!ps) throw new Error('url line not found'); await page.mouse.click(ps[ps.length-1][0], ps[ps.length-1][1]); await sleep(300); await insLink(url); ps=await paraEnds('t.startsWith('+JSON.stringify(url)+')'); await page.mouse.click(ps[0][0], ps[0][1]); await sleep(300); for(let k=0;k<url.length;k++) await page.keyboard.press('Backspace'); await sleep(600); };
 // all links in md: whole lines and links at the end of a line
@@ -175,7 +175,17 @@ globalThis.applyLinksV2 = async function(P){
     const m = line.match(/\[([^\]]+)\]\((https?:[^)]+)\)\s*$/); if (!m) continue;
     const full = plain(line).trim();
     if (/^\[[^\]]+\]\(https?:[^)]+\)\s*$/.test(line.trim()) && m[1]===m[2]) await linkUrlOnly(m[2]);
-    else await linkTailOf('t==='+JSON.stringify(full), m[1], m[2]);
+    else {
+      for (let attempt=0; attempt<2; attempt++) {
+        const before = await page.evaluate(()=>[...document.querySelectorAll('.se-component span.se-link')].length);
+        await linkTailOf('t==='+JSON.stringify(full), m[1], m[2]);
+        const got = await page.evaluate(()=>[...document.querySelectorAll('.se-component span.se-link')].map(x=>x.innerText.replace(/\u200b/g,'').trim()+' → '+x.dataset.href));
+        const okLink = got.length===before+1 && got.includes(m[1]+' → '+m[2]);
+        if (okLink) break;
+        await page.keyboard.press('Control+Z'); await sleep(900);   // wrong text linked: undo and retry once
+        if (attempt===1) throw new Error('link landed on wrong text: '+m[1]);
+      }
+    }
   }
 };
 globalThis.countMdLinks = P => [...P.md.matchAll(/\[([^\]]+)\]\((https?:[^)]+)\)/g)].length;
