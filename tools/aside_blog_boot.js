@@ -211,8 +211,18 @@ globalThis.publishV2 = async function(P, when){
   await sleep(7000); const url = page.url(); return {ok: /PostView|PostList/.test(url), url, st};
 };
 // one fresh post per Aside run: open editor → write → links → verify → publish. On any failure: save draft (never leave unsaved).
+// 12/06: right before writing, re-read the done list and the blog's recent titles (a run that waited hours may be stale)
+globalThis.alreadyDone = async function(repo, folder, blog, title){
+  const done = await (await fetch('https://raw.githubusercontent.com/sah3579-netizen/gajeon-clips/main/tools/blog_done.txt?t='+Date.now())).text();
+  if (done.split('\n').some(l => l.startsWith(repo+'/'+folder+' |'))) return 'in blog_done.txt';
+  const t = await (await fetch('https://blog.naver.com/PostTitleListAsync.naver?blogId='+blog+'&viewdate=&currentPage=1&categoryNo=0&parentCategoryNo=0&countPerPage=10')).text();
+  const titles = [...t.matchAll(/"title":"([^"]*)"/g)].map(m=>{ try { return decodeURIComponent(m[1].replace(/\+/g,' ')); } catch(e){ return m[1]; } }).map(x=>x.replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,'&').trim());
+  if (titles.includes(title.trim())) return 'same title already on blog';
+  return null;
+};
 globalThis.postOne = async function(repo, folder, blog, when){
   const P = await fetchPost(repo, folder);
+  const dup = await alreadyDone(repo, folder, blog, P.title); if (dup) return {folder, status:'skipped-duplicate', reason:dup};
   const e = await openEditor(blog); if (e!=='ok') { await closeTab(page).catch(()=>{}); return {folder, status:e}; }
   let v=null, pub=null, err=null;
   try { await writeBodyV2(P); await applyLinksV2(P); v = await verify(P);
