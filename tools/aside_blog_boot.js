@@ -205,7 +205,7 @@ globalThis.publishV2 = async function(P, when){
     await page.evaluate(({h,m})=>{ const set=(sel,v)=>{ const e=document.querySelector(sel); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(e,v); e.dispatchEvent(new Event('change',{bubbles:true})); }; set('select[class*="hour_option"]',h); set('select[class*="minute_option"]',m); }, {h,m}); await sleep(500); }
   const st = await page.evaluate(()=>{ const l=document.querySelector('.layer_popup__VVWW8'); const t=l.textContent; const rad=n=>[...l.querySelectorAll('input[type=radio]')].find(r=>l.querySelector('label[for="'+r.id+'"]')?.textContent.trim()===n)?.checked; return {cat:l.querySelector('[aria-label="카테고리 목록 버튼"]').textContent.replace('하위 카테고리','').trim(), topic:l.querySelector('[aria-label="주제 목록 버튼"]').textContent, tags:((t.match(/태그 편집(#[^발]*)/)||[])[1]||'').split('#').filter(Boolean), pub:document.querySelector('#open_public').checked, now:rad('현재'), resv:rad('예약'), h:l.querySelector('select[class*="hour_option"]')?.value, m:l.querySelector('select[class*="minute_option"]')?.value}; });
   const want = when==='now' ? st.now : (st.resv && (st.h+':'+st.m)===when);
-  const ok = st.cat===P.cfg['카테고리'] && st.topic.includes(P.cfg['주제']) && st.pub && want && P.tags.every(t=>st.tags.includes(t));
+  const ok = st.cat===P.cfg['카테고리'] && st.topic.includes(P.cfg['주제']) && st.pub && want && P.tags.every(t=>st.tags.includes(t.replace(/\s+/g,'')));
   if (!ok) return {ok:false, st};
   await page.evaluate(()=>{ const l=document.querySelector('.layer_popup__VVWW8'); [...l.querySelectorAll('button')].filter(b=>b.textContent.trim()==='발행').pop().click(); });
   await sleep(7000); const url = page.url(); return {ok: /PostView|PostList/.test(url), url, st};
