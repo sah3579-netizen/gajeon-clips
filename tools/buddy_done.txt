@@ -1,1 +1,16 @@
 # 서로이웃 신청 기록 (계정 | 상대 blogId | 블로그 이름 | 날짜) — 하루 계정당 5명, 같은 사람 다시 신청 안 함
+sch733 | markivo | 마키보의 돌파연구소 | 12/07
+sch733 | life_hack20 | 단지노트 | 12/07
+sch733 | kathy3827 | 시선(재테크시선) | 12/07
+sch733 | ya6_6 | bomo경제노트 | 12/07
+sch733 | wnsgur2004 | 놓치면 손해 생활경제 | 12/07
+changup_number | cherub03271 | AI 뉴스폭격기 | 12/07
+changup_number | bangwl33 | #경제이야기(에그머니) | 12/07
+changup_number | happynana16 | 호기심 저장소 | 12/07
+changup_number | forest__girl | 창의 장용희 | 12/07
+changup_number | childrens-books | 여행하는 둘째언니 | 12/07
+sch731 | hse404 | 크리링의 현실소비 | 12/07
+sch731 | gaengguri | 갱구의 일상 | 12/07
+sch731 | diary_jang | 잘 먹고 잘 사는 쩨이의 오늘 | 12/07
+sch731 | the-nulling | 널링이의 보통날 | 12/07
+sch731 | zzazangmayo | 우당탕탕 초이의 일기 | 12/07
