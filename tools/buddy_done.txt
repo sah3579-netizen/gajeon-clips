@@ -14,3 +14,8 @@ sch731 | gaengguri | 갱구의 일상 | 12/07
 sch731 | diary_jang | 잘 먹고 잘 사는 쩨이의 오늘 | 12/07
 sch731 | the-nulling | 널링이의 보통날 | 12/07
 sch731 | zzazangmayo | 우당탕탕 초이의 일기 | 12/07
+sch733 | mihogurodi | ...... | 12/08
+sch733 | snfddl | 그냥써보는 블로그 | 12/08
+sch733 | wndanskfk | 꼼지락 | 12/08
+sch733 | hdsw_0428 | :-) | 12/08
+sch733 | wgydms | 일상 기록 | 12/08
