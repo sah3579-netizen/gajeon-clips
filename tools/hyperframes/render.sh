@@ -5,5 +5,5 @@ set -e
 OUT="$(realpath -m "${1:-opening.mp4}")"
 mkdir -p "$(dirname "$OUT")"
 cd "$(dirname "$0")/salkka"
-npx -y hyperframes@latest render --output "$OUT"
+npx -y hyperframes@0.10.25 render --output "$OUT"
 echo "렌더 끝: $OUT (3.5초, 1080x1920, 30fps)"
