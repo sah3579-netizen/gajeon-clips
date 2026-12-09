@@ -1,0 +1,8 @@
+{
+  "name": "salkka-hyperframes",
+  "private": true,
+  "description": "살까말까 오프닝 렌더용. hyperframes 0.10.25와 의존성을 package-lock.json으로 고정.",
+  "dependencies": {
+    "hyperframes": "0.10.25"
+  }
+}

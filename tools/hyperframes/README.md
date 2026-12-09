@@ -4,6 +4,7 @@
 HyperFrames = HeyGen 오픈소스(Apache 2.0, 상업 사용·렌더 비용 없음). 글꼴 Noto Sans KR(OFL), GSAP.
 
 ## 클라우드에서 만들기 (노트북 설치 없음)
+- 버전 고정: hyperframes 0.10.25 + 의존성 79개를 package-lock.json으로 고정. render.sh가 처음 한 번만 `npm ci`로 받아 tools/hyperframes/node_modules/ 에 두고(약 126MB, .gitignore로 저장소엔 안 올림) 그다음부터는 그대로 씀. 버전을 올릴 땐 package.json·package-lock.json을 함께 바꿈.
 1. 글자·이미지 넣기:
    python3 tools/hyperframes/set_text.py --q "가습기, <b>거실</b>에<br>둘 거예요?" --a "A 가열식" --b "B 초음파" --img-a 이미지A.png --img-b 이미지B.png
    (강조할 말은 <b>…</b>, 줄바꿈 <br>. 이미지는 지금 쓰는 공식 제품 이미지. '예시' 딱지는 자동으로 지움)
