@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: 'KRBlack'; src: url('assets/fonts/NotoKR-Black.woff2') format('woff2'); font-weight: 900; }
+@font-face { font-family: 'KRBold'; src: url('assets/fonts/NotoKR-Bold.woff2') format('woff2'); font-weight: 700; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+#root { position:relative; width:100%; height:100%; overflow:hidden; font-family:'KRBlack'; }
+.abs { position:absolute; }
+.tag { position:absolute; right:70px; top:200px; font-family:'KRBold'; font-size:30px; color:#fff; background:rgba(0,0,0,.6); padding:6px 16px; border-radius:12px; }
+
+#bg { inset:0; background:#f4f1ea; }
+#q { left:60px; width:960px; top:300px; text-align:center; font-size:92px; line-height:1.2; color:#111; }
+#q b { color:#e8333a; }
+.card { top:760px; width:450px; height:620px; border-radius:36px; background:#fff; box-shadow:0 20px 50px rgba(0,0,0,.12); }
+#ca { left:60px; } #cb { left:570px; }
+.img { top:820px; width:330px; height:380px; border-radius:24px; background:repeating-linear-gradient(45deg,#e6e6e6 0 20px,#f2f2f2 20px 40px); display:flex; align-items:center; justify-content:center; font-family:'KRBold'; font-size:28px; color:#888; text-align:center; }
+#ia { left:120px; } #ib { left:630px; }
+.lab { top:1230px; width:450px; text-align:center; font-size:64px; color:#fff; line-height:120px; border-radius:0 0 36px 36px; height:120px; }
+#la { left:60px; background:#e8333a; top:1260px; } #lb { left:570px; background:#2563eb; top:1260px; }
+#vs { left:440px; top:980px; width:200px; height:200px; border-radius:50%; background:#111; color:#ffd400; font-size:84px; display:flex; align-items:center; justify-content:center; }
+#sub { left:0; width:1080px; top:1420px; text-align:center; font-family:'KRBold'; font-size:46px; color:#444; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3.5" data-width="1080" data-height="1920">
+
+<div id="bg" class="abs clip" data-start="0" data-duration="3.5" data-track-index="0"></div>
+<div id="q" class="abs clip" data-start="0" data-duration="3.5" data-track-index="1">가습기, <b>거실</b>에<br>둘 거예요?</div>
+<div id="ca" class="abs card clip" data-start="0" data-duration="3.5" data-track-index="2"></div>
+<div id="cb" class="abs card clip" data-start="0" data-duration="3.5" data-track-index="3"></div>
+<div id="ia" class="abs img clip" data-start="0" data-duration="3.5" data-track-index="4">공식 제품<br>이미지 A</div>
+<div id="ib" class="abs img clip" data-start="0" data-duration="3.5" data-track-index="5">공식 제품<br>이미지 B</div>
+<div id="la" class="abs lab clip" data-start="0" data-duration="3.5" data-track-index="6">A 가열식</div>
+<div id="lb" class="abs lab clip" data-start="0" data-duration="3.5" data-track-index="7">B 초음파</div>
+<div id="vs" class="abs clip" data-start="0" data-duration="3.5" data-track-index="8">VS</div>
+<div id="sub" class="abs clip" data-start="0" data-duration="3.5" data-track-index="9">나쁜 리뷰부터 걸러 봤어요</div>
+
+<div id="demo-tag" class="tag clip" data-start="0" data-duration="3.5" data-track-index="9">예시 · HyperFrames 시험</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#q', {opacity:0, y:-40}, {opacity:1, y:0, duration:0.25, ease:'power3.out'}, 0);
+tl.fromTo('#ca,#ia,#la', {x:-600}, {x:0, duration:0.35, ease:'power3.out'}, 1.2);
+tl.fromTo('#cb,#ib,#lb', {x:600}, {x:0, duration:0.35, ease:'power3.out'}, 1.3);
+tl.fromTo('#vs', {scale:0}, {scale:1, duration:0.3, ease:'back.out(3)'}, 1.6);
+tl.fromTo('#sub', {opacity:0}, {opacity:1, duration:0.25}, 2.1);
+tl.fromTo('#q b', {color:'#111'}, {color:'#e8333a', duration:0.2}, 0.3);
+
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
