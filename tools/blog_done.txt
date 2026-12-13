@@ -47,3 +47,4 @@ pungdeong-reels/clip_naver/028 | 풍덩 클립 | clip.naver.com/@salkka_malkka_ 
 changup-clips/2026-12-12-동네4-샤로수길-식당 | 예약 21:00 (밀린 원고, 12/13) | 12/13 11:43 | https://blog.naver.com/changup_number/224514272411
 changup-clips/2026-12-13-카드37-설빙 | 예약 13:00 | 12/13 11:49 | https://blog.naver.com/changup_number/224514276723
 gajeon-clips/2026-12-13-자동배수구덮개 | 예약 19:00 | 12/13 14:33 | https://blog.naver.com/sch731/224514412912
+gajeon-clips/2026-12-13-로봇청소기추천 | 예약 20:00 | 12/13 14:35 | https://blog.naver.com/sch731/224514415349
