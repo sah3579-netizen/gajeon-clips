@@ -54,3 +54,4 @@ apt-numbers/2026-12-13-동탄-84-6억대 | 예약 11:00 (밀린 원고, 12/14) |
 apt-numbers/2026-12-13-이사-당일-체크리스트 | 예약 17:00 (밀린 원고, 12/14) | 12/14 09:17 | https://blog.naver.com/sch733/224515197541
 changup-clips/2026-12-13-카드38-카페요아정 | 예약 19:00 (밀린 원고, 12/14) | 12/14 11:46 | https://blog.naver.com/changup_number/224515390486
 changup-clips/2026-12-14-카드39-요거트아이스크림의정석 | 예약 13:00 | 12/14 11:49 | https://blog.naver.com/changup_number/224515393760
+gajeon-clips/2026-12-14-납작멀티탭 | 예약 19:00 | 12/14 14:30 | https://blog.naver.com/sch731/224515601542
