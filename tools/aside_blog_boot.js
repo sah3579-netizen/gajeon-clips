@@ -45,7 +45,7 @@ globalThis.focusEnd = async function(){ await page.locator('.se-component.se-tex
 globalThis.addImg2 = async function(file){ const n0=await page.locator('.se-component.se-image').count(); const [fc] = await Promise.all([page.waitForEvent('filechooser',{timeout:15000}), page.locator('button.se-image-toolbar-button').first().click()]); await fc.setFiles(file); for(let i=0;i<30;i++){ if(await page.locator('.se-component.se-image').count()>n0) break; await sleep(1000);} await sleep(3000); };
 globalThis.addVid = async function(file, title){
   await page.locator('button.se-video-toolbar-button').first().click();
-  const [fc] = await Promise.all([page.waitForEvent('filechooser',{timeout:15000}), page.getByRole('button',{name:'동영상 추가'}).first().click()]);
+  const [fc] = await Promise.all([page.waitForEvent('filechooser',{timeout:15000}), page.locator('button.nvu_local').first().click()]);
   await fc.setFiles(file);
   await page.getByText('업로드 완료').first().waitFor({timeout:90000});
   await page.locator('input[placeholder^="제목을 입력하세요"], textarea[placeholder^="제목을 입력하세요"]').first().fill([...title].slice(0,40).join(''));
