@@ -71,3 +71,4 @@ pungdeong-reels/clip_naver/032 | 풍덩 클립 | https://clip.naver.com/contents
 apt-numbers/2026-12-15-실거래-영통구-12월2주 | 예약 11:00 (밀린 원고, 12/16) | 12/16 09:20 | https://blog.naver.com/sch733/224518441368
 apt-numbers/2026-12-15-이사-입주청소-비용-24평-34평 | 예약 17:00 (밀린 원고, 12/16) | 12/16 09:22 | https://blog.naver.com/sch733/224518443849
 changup-clips/2026-12-15-동네5-망포역-카페 | 예약 21:00 (밀린 원고, 12/16) | 12/16 11:51 | https://blog.naver.com/changup_number/224518649088
+changup-clips/2026-12-16-가게홈페이지1-제작비용 | 예약 13:00 | 12/16 11:55 | https://blog.naver.com/changup_number/224518652576
