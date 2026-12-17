@@ -79,3 +79,4 @@ pungdeong-reels/clip_naver/033 | 풍덩 클립 | https://clip.naver.com/contents
 apt-numbers/2026-12-16-실거래-수지구-12월2주 | 예약 11:00 (밀린 원고, 12/17) | 12/17 09:34 | https://blog.naver.com/sch733/224519846721
 apt-numbers/2026-12-16-이사-장기수선충당금-돌려받기 | 예약 17:00 (밀린 원고, 12/17) | 12/17 09:36 | https://blog.naver.com/sch733/224519849686
 changup-clips/2026-12-17-연재10-계약갱신-해지 | 예약 13:00 | 12/17 11:49 | https://blog.naver.com/changup_number/224520037148
+changup-clips/2026-12-17-카드42-뚜레쥬르 | 예약 19:00 | 12/17 11:52 | https://blog.naver.com/changup_number/224520040230
