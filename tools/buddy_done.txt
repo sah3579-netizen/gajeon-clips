@@ -168,3 +168,4 @@ changup_number | oldragon84 | 평범한 가장의 재테크 | 12/17
 changup_number | sjhcap1 | 정성푸드스토리♡닐리정 | 12/17
 changup_number | ojirapi | 오지라비 Ojiravi | 12/17
 changup_number | a_warm_person | 부산입니다 | 12/17
+changup_number | chunk_ | chunk_님의블로그 | 12/17
