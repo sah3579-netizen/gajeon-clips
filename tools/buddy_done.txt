@@ -189,8 +189,16 @@ sch731 | qwas1115 | 쓸모의 기록(쓸모) | 12/19
 sch731 | utpman91 | 힙합비둘기의 잘 먹고 잘 사는 법(힙합비둘기) | 12/19
 sch731 | 32bosic | 프로 수발러의 슬기로운 생활(프로 수발러) | 12/19
 sch731 | mongmong2_hee | 몽몽이히 블로킁(몽몽이히) | 12/19
+<<<<<<< Updated upstream
 salkka_malkka_ | slimmi | 소중한, 우리일상 (쁨이꾸미맘) | 12/19
 salkka_malkka_ | oneaview | Want to be with you! (oneaview) | 12/19
 salkka_malkka_ | tndo5929 | 쑤쑤쀼 | 12/19
 salkka_malkka_ | kielu_ya | 민소연의 블로그 (소연) | 12/19
 salkka_malkka_ | holic2life | Yom블리 (욤) | 12/19
+=======
+changup_number | color_218 | 아무튼, 나 | 12/19
+>>>>>>> Stashed changes
+changup_number | chopil99 | 리쿠치나 │ 1인 자영업자의 재도약 | 12/19
+changup_number | timelord_home | 우리집 돈 일기 | 12/19
+changup_number | arshi | 일단 시작하고 완벽해지자 | 12/19
+changup_number | jelee5134 | 제리34 | 12/19
