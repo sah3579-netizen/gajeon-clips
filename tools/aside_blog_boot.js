@@ -233,4 +233,44 @@ globalThis.postOne = async function(repo, folder, blog, when){
   if (!pub || !pub.ok) { const saved = await saveDraft().catch(x=>'SAVE ERR '+String(x).slice(0,80)); return {folder, status:'saved-draft', err, verify:v, pub, saved}; }
   return {folder, status:'published', url:pub.url, when, verify:{lines:v.lines, imgs:v.imgs, vids:v.vids, links:v.links.length}};
 };
+
+// 12/19 [지도: 단지] 줄 → 네이버 지도(장소). 발행 전, 글쓰기 화면에서 writeBodyV2 다음에 호출.
+// 줄 바로 위 '**① 이름** · 동 · …' 에서 동을 읽어 '동 이름' → '이름' 순으로 검색, 주소에 region(예 '수원시')이 있고
+// 이름(공백·'아파트' 뺌)이 서로 포함되는 결과가 정확히 1개일 때만 넣는다. 아니면 그 줄은 그대로 두고 skipped 에 적는다.
+globalThis.insertMapsV1 = async function(P, region){
+  const norm = s => s.replace(/\s+/g,'').replace(/아파트$/,'').replace(/아파트/g,'');
+  const lines = P.md.split('\n'); const jobs=[];
+  for (let i=0;i<lines.length;i++){ const m=lines[i].trim().match(/^\[지도:\s*(.+?)\]$/); if(!m) continue;
+    let dong=''; for (let k=i-1;k>=Math.max(0,i-6);k--){ const h=lines[k].match(/^\*\*.+?\*\*\s*·\s*([^·]+?)\s*·/); if(h){ dong=h[1].trim(); break; } }
+    jobs.push({line:lines[i].trim(), name:m[1].trim(), dong}); }
+  const rowsNow = async()=> await page.evaluate(()=>[...document.querySelectorAll('button.se-place-add-button')].map(b=>{ const li=b.closest('li')||b.parentElement.parentElement; return li.innerText.replace(/\s+/g,' ').trim(); }));
+  const search = async(q)=>{ const before=(await rowsNow()).join('|'); const inp=page.locator('input[placeholder="장소명을 입력하세요."]').first(); await inp.fill(q); await page.locator('button.se-place-search-button').click(); for(let k=0;k<12;k++){ await sleep(500); if((await rowsNow()).join('|')!==before) break; } return await rowsNow(); };
+  const paraEnd = async(txt)=>{ const r=await page.evaluate((txt)=>{ const p=[...document.querySelectorAll('.se-component.se-text .se-text-paragraph')].find(p=>p.innerText.replace(/\u200b/g,'').trim()===txt); if(!p) return null; p.scrollIntoView({block:'center'}); const b=p.getBoundingClientRect(); return [b.right-3,b.top+b.height/2]; }, txt); if(!r) return false; await page.mouse.click(r[0],r[1]); await page.keyboard.press('End'); return true; };
+  const done=[], skipped=[];
+  for (const j of jobs){
+    if (!(await paraEnd(j.line))) { skipped.push(j.name+'(줄 없음)'); continue; }
+    await page.locator('button.se-map-toolbar-button').click(); await sleep(800);
+    let pick=-1, rows=[];
+    for (const q of [j.dong? j.dong+' '+j.name : null, j.name].filter(Boolean)){
+      rows = await search(q);
+      const ok = rows.map((r,i)=>[r,i]).filter(([r])=>(!region||r.includes(region)) && (norm(r.split(/ (경기도|서울|인천|부산|대구|광주|대전|울산|세종|강원|충청|전라|경상|제주)/)[0]).includes(norm(j.name)) || norm(j.name).includes(norm(r.split(' ')[0]))) && !/(상가|관리사무소|경비실|주차장|대피소|공인중개|테니스장|농구장|배드민턴장|ATM|편의점|GS25|CU|이마트24)/.test(r.split(/ (경기도|서울)/)[0]));
+      if (ok.length===1) { pick=ok[0][1]; break; }
+      const exact = ok.filter(([r])=>/아파트$/.test(r.split(/ (경기도|서울|인천)/)[0])); if (exact.length===1) { pick=exact[0][1]; break; }
+    }
+    if (pick<0) { await page.keyboard.press('Escape'); await sleep(500); skipped.push(j.name+'(검색 결과 불확실: '+rows.slice(0,2).join(' / ')+')'); continue; }
+    // 줄 글자를 지우고(빈 줄) 그 자리에 지도
+    await page.keyboard.press('Escape'); await sleep(500);
+    await paraEnd(j.line); for (let k=0;k<[...j.line].length;k++) await page.keyboard.press('Backspace'); await sleep(300);
+    // 지운 뒤 팝업이 닫혔으면 다시 연다
+    if (!(await page.locator('input[placeholder="장소명을 입력하세요."]').count())) { await page.locator('button.se-map-toolbar-button').click(); await sleep(800); }
+    const want = rows[pick]; rows = await search(want.split(/ (경기도|서울|인천|부산|대구|광주|대전|울산|세종|강원|충청|전라|경상|제주)/)[0]); const idx = rows.indexOf(want); 
+    if (idx<0) { await page.keyboard.press('Escape'); skipped.push(j.name+'(다시 검색 실패 — 줄 지워짐, 확인 필요)'); continue; }
+    await page.evaluate((i)=>document.querySelectorAll('button.se-place-add-button')[i].click(), idx); await sleep(700);
+    await page.evaluate(()=>[...document.querySelectorAll('button.se-popup-button-confirm')].find(b=>b.offsetParent).click()); await sleep(1800);
+    done.push(j.name+' → '+want);
+  }
+  return {done, skipped, removedLines: jobs.filter(j=>done.some(d=>d.startsWith(j.name+' →'))).map(j=>j.line)};
+};
+// insertMapsV1 뒤 검증용: 지도로 바뀐 줄을 뺀 원고로 verify
+globalThis.verifyAfterMaps = async function(P, removedLines){ const P2={...P, md:P.md.split('\n').filter(l=>!removedLines.includes(l.trim())).join('\n')}; return await verify(P2); };
 console.log('boot v2 ok');
