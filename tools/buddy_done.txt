@@ -204,3 +204,8 @@ changup_number | solnari_book_s_pace | 오류동의 중고서점 솔나리 | 12/
 changup_number | puvu | 사는 이야기, 돈 되는 이야기 | 12/20
 changup_number | smartbankeralex | 경제, 사람 사는 이야기 | 12/20
 changup_number | afterwork-money | 퇴사후 돈공부 | 12/20
+sch733 | sying925 | Live-ing Diary(ing) | 12/20
+sch733 | nw9105 | 일상을 기록하는 공간(크래커) | 12/20
+sch733 | duni_rimi | 짠란한 부부 | 12/20
+sch733 | serena233 | 꿀이맘 육아라이프(꿀이) | 12/20
+sch733 | leehayaon | 요니의 여행수첩(요니) | 12/20
