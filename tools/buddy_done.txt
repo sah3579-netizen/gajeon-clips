@@ -199,3 +199,8 @@ changup_number | chopil99 | 리쿠치나 │ 1인 자영업자의 재도약 | 12
 changup_number | timelord_home | 우리집 돈 일기 | 12/19
 changup_number | arshi | 일단 시작하고 완벽해지자 | 12/19
 changup_number | jelee5134 | 제리34 | 12/19
+changup_number | tenwriter | tenwriter_essay (TEN) | 12/20
+changup_number | solnari_book_s_pace | 오류동의 중고서점 솔나리 | 12/20
+changup_number | puvu | 사는 이야기, 돈 되는 이야기 | 12/20
+changup_number | smartbankeralex | 경제, 사람 사는 이야기 | 12/20
+changup_number | afterwork-money | 퇴사후 돈공부 | 12/20
