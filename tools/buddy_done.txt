@@ -233,3 +233,8 @@ changup_number | i_n_t_f_p263 | New Normal | 12/21
 changup_number | yjun0028 | 생각창고 | 12/21
 changup_number | tmfdldoql | 슬이애비 | 12/21
 changup_number | onlyun76 | 행복한 수정가 | 12/21
+hyub33 | e_an_e | EANE · AI 자동화와 앱 개발 | 12/21
+hyub33 | justinlab | 저스틴의 브랜드×AI 실험실 | 12/21
+hyub33 | weaselkyakya | 문과 족제비의 IT 노트 | 12/21
+hyub33 | aibaobei238 | 디지털 일상, AI로 더 똑똑하게 | 12/21
+hyub33 | temp_of_work | 일의 온도 | 12/21
