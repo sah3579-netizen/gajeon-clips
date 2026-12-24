@@ -189,6 +189,8 @@ globalThis.applyLinksV2 = async function(P){
   }
 };
 globalThis.countMdLinks = P => [...P.md.matchAll(/\[([^\]]+)\]\((https?:[^)]+)\)/g)].length;
+// 발행 창에 들어 있는 태그 글자('#a#b…'). 태그에 '발'이 들어가도(예: 영통구청복합개발) 끊기지 않게 '발행 시간' 앞까지 읽는다(12/24)
+globalThis.panelTagText = async()=> await page.evaluate(()=>{ const t=document.querySelector('.layer_popup__VVWW8').textContent; const a=t.indexOf('태그 편집#'); if(a<0) return ''; const s=t.slice(a+'태그 편집'.length); const b=s.search(/발행\s*시간/); return b>=0 ? s.slice(0,b) : (s.match(/^#[^발]*/)||[''])[0]; });
 // publish panel via DOM. when = 'now' or 'HH:MM' (today). Returns state; clicks 발행 only if everything matches.
 globalThis.publishV2 = async function(P, when){
   const L = () => document.querySelector('.layer_popup__VVWW8');
@@ -198,12 +200,14 @@ globalThis.publishV2 = async function(P, when){
   const tp = await page.evaluate(()=>document.querySelector('.layer_popup__VVWW8 [aria-label="주제 목록 버튼"]').textContent);
   if (!tp.includes(P.cfg['주제'])) { await page.evaluate(()=>document.querySelector('.layer_popup__VVWW8 [aria-label="주제 목록 버튼"]').click()); await sleep(900);
     await page.evaluate((t)=>{ const lab=[...document.querySelectorAll('label')].find(e=>e.textContent.trim()===t); if(lab){ lab.click(); [...document.querySelectorAll('button')].filter(b=>b.textContent.trim()==='확인').pop().click(); } }, P.cfg['주제']); await sleep(700); }
-  await page.evaluate(async (tags)=>{ const inp=document.querySelector('input[placeholder*="태그 입력"]'); const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set; const have=(document.querySelector('.layer_popup__VVWW8').textContent.match(/태그 편집(#[^발]*)/)||['',''])[1];
-    for (const t of tags){ if (have.includes('#'+t+'#') || have.endsWith('#'+t)) continue; inp.focus(); setter.call(inp,t); inp.dispatchEvent(new Event('input',{bubbles:true})); for (const type of ['keydown','keypress','keyup']) inp.dispatchEvent(new KeyboardEvent(type,{key:'Enter',code:'Enter',keyCode:13,which:13,bubbles:true})); await new Promise(r=>setTimeout(r,300)); } }, P.tags);
+  const have0 = await panelTagText();
+  await page.evaluate(async ({tags,have})=>{ const inp=document.querySelector('input[placeholder*="태그 입력"]'); const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;
+    for (const t of tags){ if (have.includes('#'+t+'#') || have.endsWith('#'+t)) continue; inp.focus(); setter.call(inp,t); inp.dispatchEvent(new Event('input',{bubbles:true})); for (const type of ['keydown','keypress','keyup']) inp.dispatchEvent(new KeyboardEvent(type,{key:'Enter',code:'Enter',keyCode:13,which:13,bubbles:true})); await new Promise(r=>setTimeout(r,300)); } }, {tags:P.tags, have:have0});
   await page.evaluate(()=>{ const l=document.querySelector('.layer_popup__VVWW8'); if(!document.querySelector('#open_public').checked) l.querySelector('label[for="open_public"]').click(); for (const name of ['댓글허용','공감허용','검색허용']) { const lab=[...l.querySelectorAll('label')].find(x=>x.textContent.trim()===name); const c=lab&&document.getElementById(lab.getAttribute('for')); if(c&&!c.checked) lab.click(); } });
   if (when !== 'now') { const [h,m]=when.split(':'); await page.evaluate(()=>{ const l=document.querySelector('.layer_popup__VVWW8'); const lab=[...l.querySelectorAll('label')].find(x=>x.textContent.trim()==='예약'); if(lab) lab.click(); }); await sleep(800);
     await page.evaluate(({h,m})=>{ const set=(sel,v)=>{ const e=document.querySelector(sel); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(e,v); e.dispatchEvent(new Event('change',{bubbles:true})); }; set('select[class*="hour_option"]',h); set('select[class*="minute_option"]',m); }, {h,m}); await sleep(500); }
-  const st = await page.evaluate(()=>{ const l=document.querySelector('.layer_popup__VVWW8'); const t=l.textContent; const rad=n=>[...l.querySelectorAll('input[type=radio]')].find(r=>l.querySelector('label[for="'+r.id+'"]')?.textContent.trim()===n)?.checked; return {cat:l.querySelector('[aria-label="카테고리 목록 버튼"]').textContent.replace('하위 카테고리','').trim(), topic:l.querySelector('[aria-label="주제 목록 버튼"]').textContent, tags:((t.match(/태그 편집(#[^발]*)/)||[])[1]||'').split('#').filter(Boolean), pub:document.querySelector('#open_public').checked, now:rad('현재'), resv:rad('예약'), h:l.querySelector('select[class*="hour_option"]')?.value, m:l.querySelector('select[class*="minute_option"]')?.value}; });
+  const st = await page.evaluate(()=>{ const l=document.querySelector('.layer_popup__VVWW8'); const rad=n=>[...l.querySelectorAll('input[type=radio]')].find(r=>l.querySelector('label[for="'+r.id+'"]')?.textContent.trim()===n)?.checked; return {cat:l.querySelector('[aria-label="카테고리 목록 버튼"]').textContent.replace('하위 카테고리','').trim(), topic:l.querySelector('[aria-label="주제 목록 버튼"]').textContent, pub:document.querySelector('#open_public').checked, now:rad('현재'), resv:rad('예약'), h:l.querySelector('select[class*="hour_option"]')?.value, m:l.querySelector('select[class*="minute_option"]')?.value}; });
+  st.tags = (await panelTagText()).split('#').filter(Boolean);
   const want = when==='now' ? st.now : (st.resv && (st.h+':'+st.m)===when);
   const ok = st.cat===P.cfg['카테고리'] && st.topic.includes(P.cfg['주제']) && st.pub && want && P.tags.every(t=>st.tags.includes(t.replace(/\s+/g,'')));
   if (!ok) return {ok:false, st};
@@ -273,4 +277,22 @@ globalThis.insertMapsV1 = async function(P, region){
 };
 // insertMapsV1 뒤 검증용: 지도로 바뀐 줄을 뺀 원고로 verify
 globalThis.verifyAfterMaps = async function(P, removedLines){ const P2={...P, md:P.md.split('\n').filter(l=>!removedLines.includes(l.trim())).join('\n')}; return await verify(P2); };
+// 12/24 사용자 "ㄱㄱ": 지도를 못 넣은 '[지도: …]' 줄은 글자로 남기지 않고 그 줄을 지우고 올린다. insertMapsV1 다음에 호출.
+// removedLines = 원고의 지도 줄 전부(지도로 바뀐 줄 + 지운 줄) → verifyAfterMaps(P, D.removedLines). left 가 비어 있지 않으면 발행하지 않는다.
+globalThis.dropMapLinesV1 = async function(P){
+  const isMap = l => /^\[지도:\s*.+\]$/.test(l.trim());
+  const left = async()=> await page.evaluate(()=>[...document.querySelectorAll('.se-component.se-text .se-text-paragraph')].map(p=>p.innerText.replace(/\u200b/g,'').trim()).filter(t=>/^\[지도:/.test(t)));
+  const idOf = async(txt)=> await page.evaluate((txt)=>{ const p=[...document.querySelectorAll('.se-component.se-text .se-text-paragraph')].filter(p=>p.innerText.replace(/\u200b/g,'').trim()===txt).pop(); return p ? p.id : null; }, txt);
+  const dropped=[];
+  for (const txt of await left()){
+    const pred='t==='+JSON.stringify(txt); if (!(await paraEnds(pred))) continue; await sleep(700);
+    const ps=await paraEnds(pred), id=await idOf(txt), a=ps[ps.length-1];
+    await page.mouse.click(a[0],a[1]); await sleep(300); await page.keyboard.press('End'); await sleep(150);
+    for (let k=0;k<[...txt].length;k++) await page.keyboard.press('Backspace'); await sleep(500);
+    const now = await page.evaluate((id)=>{ const p=document.getElementById(id); return p ? p.innerText.replace(/\u200b/g,'').trim() : null; }, id);
+    if (now!=='') continue;                                  // 줄이 비지 않았으면 더 누르지 않는다(left·verify 에서 걸림)
+    await page.keyboard.press('Backspace'); await sleep(600); dropped.push(txt);
+  }
+  return {dropped, left: await left(), removedLines: P.md.split('\n').map(l=>l.trim()).filter(isMap)};
+};
 console.log('boot v2 ok');
