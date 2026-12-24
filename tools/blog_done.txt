@@ -135,3 +135,4 @@ changup-clips/2026-12-22-동네7-정자동-카페거리 | 예약 21:00 (밀린 �
 changup-clips/2026-12-23-가게홈페이지2-혼자vs맡기기 | 예약 13:00 (밀린 원고, 12/24, 카테고리 '가게 홈페이지' 없어 숫자 읽는 법(연재)) | 12/24 11:46 | https://blog.naver.com/changup_number/224529106533
 aiwork-blog/2026-12-24-클로드코드-설치-첫자동화 | 예약 19:00 | 12/24 12:58 | https://blog.naver.com/hyub33/224529199141
 gajeon-clips/2026-12-24-속옷세탁기 | 예약 19:00 | 12/24 14:28 | https://blog.naver.com/sch731/224529319997
+gajeon-clips/2026-12-24-의류관리기 | 예약 21:00 | 12/24 14:32 | https://blog.naver.com/sch731/224529324617
