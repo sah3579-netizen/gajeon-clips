@@ -132,3 +132,4 @@ pungdeong-reels/clip_naver/036 | 풍덩 클립 | https://clip.naver.com/contents
 apt-numbers/2026-12-23-실거래-수지구-12월4주 | 예약 11:00 (밀린 원고, 12/24) | 12/24 09:17 | https://blog.naver.com/sch733/224528900234
 apt-numbers/2026-12-23-이사-이사견적비교-하는-법 | 예약 17:00 (밀린 원고, 12/24) | 12/24 09:18 | https://blog.naver.com/sch733/224528901745
 changup-clips/2026-12-22-동네7-정자동-카페거리 | 예약 21:00 (밀린 원고, 12/24) | 12/24 11:44 | https://blog.naver.com/changup_number/224529102816
+changup-clips/2026-12-23-가게홈페이지2-혼자vs맡기기 | 예약 13:00 (밀린 원고, 12/24, 카테고리 '가게 홈페이지' 없어 숫자 읽는 법(연재)) | 12/24 11:46 | https://blog.naver.com/changup_number/224529106533
