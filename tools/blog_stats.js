@@ -46,4 +46,19 @@ globalThis.statReport = async (BLOG, S, FROM, TO, WEEKS) => {
   }
   return out;
 };
+// 매일 점검용(가벼움): 끝 날짜까지 15일치 방문자(uv)·조회(cv)와, 그날 많이 본 글 3개·검색어 5개. 로그인 화면이면 'login'
+//   const D = await visitDaily('sch733','2026-12-23');  // {uv:{날짜:수}, cv:{날짜:수}, top:[[조회,제목,번호]], q:[[검색어,수]]}
+globalThis.visitDaily = async (BLOG, DAY) => {
+  await openTab('https://blog.stat.naver.com/blog/user/referer/total?blogId='+BLOG+'&isIE8=false'); await sleep(4000);
+  if (/nidlogin/.test(page.url())) return 'login';
+  return await page.evaluate(async (day) => {
+    const J=async p=>{ for(let k=0;k<3;k++){ try{ const r=await fetch('/api/blog/'+p+'?timeDimension=DATE&startDate='+day+'&exclude=&_='+Date.now(),{credentials:'include'}); return await r.json(); }catch(e){ await new Promise(r=>setTimeout(r,500)); } } return {}; };
+    const get=(j,id)=>{ const d=((j.result||{}).statDataList||[]).find(x=>x.dataId===id); return d&&d.data&&d.data.rows; };
+    const o={uv:{},cv:{},top:[],q:[]};
+    for (const k of ['uv','cv']) { const v=get(await J('visit/'+k),k); if(v) v.date.forEach((d,i)=>{ o[k][d]=v.total[i]; }); }
+    const t=get(await J('rank/cvContentPc'),'rankCv'); if(t) o.top=t.title.map((n,i)=>[t.cv[i],n,String(t.uri[i]).split('/').pop()]).filter(x=>x[1]).sort((a,b)=>b[0]-a[0]).slice(0,3);
+    const s=get(await J('user/referer/search'),'refererSearch'); if(s) o.q=s.searchQuery.map((n,i)=>[n,s.cv[i]]).filter(x=>x[0]).slice(0,5);
+    return o;
+  }, DAY);
+};
 console.log('blog_stats ok');
