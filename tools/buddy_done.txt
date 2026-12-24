@@ -308,3 +308,8 @@ changup_number | primehope7007 | 호스텔 인사이트 | 12/24
 changup_number | dolbidobi | DOLBI-OFFGRID | 12/24
 changup_number | kangoku1971 | 단정한 기록장 | 12/24
 changup_number | tc_nomics | 티노스의 사업 전략 노트 | 12/24
+hyub33 | cushionmania | Julie's story(Julie) | 12/24
+hyub33 | i45472 | 영샘의 작업실(영샘) | 12/24
+hyub33 | nitomi | 오늘도 서툰 이야기(김See Log) | 12/24
+hyub33 | thenoterest | 비개발자 AI 업무노트(thenoterest) | 12/24
+hyub33 | kaltoe_ai | 칼퇴샘의 AI 노트(칼퇴샘) | 12/24
