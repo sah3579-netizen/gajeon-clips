@@ -325,3 +325,8 @@ changup_number | oioo1418 | 케이티 | 12/25
 changup_number | sinnyzoe | 해피테이스트 | 12/25
 changup_number | blessed_pulse | 정책분석가 | 12/25
 changup_number | oh-frc | 오늘의 프차 | 12/25
+hyub33 | jasonyim | 어쩌다 하루키(데이터 읽는 남자 J) | 12/25
+hyub33 | monote- | 곰절미의 IT 수첩(곰절미) | 12/25
+hyub33 | gitae_tae | TaeTae's Study Life(태태) | 12/25
+hyub33 | happi_note | 햅삐(햅삐) | 12/25
+hyub33 | sssongkey | 돌격왕 쏭키(돌격왕 쏭키) | 12/25
