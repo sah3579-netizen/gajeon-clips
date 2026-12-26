@@ -151,3 +151,4 @@ apt-numbers/2026-12-25-철도-경기남부광역철도 | 예약 17:00 (밀린 �
 apt-numbers/2026-12-25-실거래-권선구-12월4주 | 예약 11:00 (밀린 원고, 12/26, 지도 1곳·못 넣어 줄 뺌 2) | 12/26 09:20 | https://blog.naver.com/sch733/224531157191
 changup-clips/2026-12-25-비교-롯데리아-버거킹 | 예약 13:00 (밀린 원고, 12/26) | 12/26 11:50 | https://blog.naver.com/changup_number/224531293533
 changup-clips/2026-12-26-동네8-합정동-카페 | 예약 19:00 | 12/26 11:53 | https://blog.naver.com/changup_number/224531295310
+changup-clips/clip/49 | 창업 클립 | https://clip.naver.com/contents?serviceType=CLIP&seedMediaId=3B6EF80F6D4FEE3A409812AC04F0E5372C32 | https://blog.naver.com/changup_number/224530286771 | 12/26 12:06
