@@ -373,3 +373,8 @@ changup_number | padoppong | 발견에발견 | 12/27
 changup_number | applekeeper | 오늘의 생활금융 노트 (소소머니) | 12/27
 changup_number | polymecca | Pax Vobiscum (늘함께할도깨비) | 12/27
 changup_number | cila10 | 슬기로운집사생활 | 12/27
+hyub33 | kobbybaek | 코비의 AI 업무노트(코비 팀장) | 12/27
+hyub33 | hamheon9 | 개발잔데 못 따라가겠어요(hamheon9) | 12/27
+hyub33 | uridn183 | Jay의 AI 작업실(Jay) | 12/27
+hyub33 | itnote365 | 소담의 IT노트(IT소담) | 12/27
+hyub33 | briko7590 | 퇴근을 앞당기는 AI 업무노트(AI퇴근메이트) | 12/27
