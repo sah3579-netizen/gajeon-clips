@@ -371,3 +371,4 @@ sch733 | whatever_toto | 토토일기(토토) | 12/27
 changup_number | ikyo_fe | 욱사장의 사업일기 | 12/27
 changup_number | padoppong | 발견에발견 | 12/27
 changup_number | applekeeper | 오늘의 생활금융 노트 (소소머니) | 12/27
+changup_number | polymecca | Pax Vobiscum (늘함께할도깨비) | 12/27
