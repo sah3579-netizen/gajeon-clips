@@ -369,3 +369,4 @@ sch733 | leejudylife | leejudylife(이주디) | 12/27
 sch733 | outtatime2 | 아라타임(outtatime) | 12/27
 sch733 | whatever_toto | 토토일기(토토) | 12/27
 changup_number | ikyo_fe | 욱사장의 사업일기 | 12/27
+changup_number | padoppong | 발견에발견 | 12/27
