@@ -175,3 +175,4 @@ apt-numbers/2026-12-28-뜬말-수원당수-B3-공공분양 | 예약 14:00 (지�
 apt-numbers/2026-12-28-단지-병점역아이파크캐슬 | 예약 11:00 (지도 못 넣어 줄 뺌 1) | 12/28 10:27 | https://blog.naver.com/sch733/224533503141
 apt-numbers/2026-12-28-동네비교-용인-처인-기흥-수지 | 예약 17:00 | 12/28 10:29 | https://blog.naver.com/sch733/224533505699
 changup-clips/2026-12-28-비교1-카페-8곳 | 예약 13:00 | 12/28 11:45 | https://blog.naver.com/changup_number/224533626240
+changup-clips/2026-12-28-순위-피자-7곳 | 예약 19:00 | 12/28 11:47 | https://blog.naver.com/changup_number/224533628254
