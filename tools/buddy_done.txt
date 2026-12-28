@@ -398,3 +398,8 @@ changup_number | jiji9575 | 즐거운 지지네 | 12/28
 changup_number | econuse | 경제의 쓸모 | 12/28
 changup_number | yhn956 | 틈의 기록. | 12/28
 changup_number | hck_insight | 허채캥의 인사이트 | 12/28
+hyub33 | aiafterwork | 퇴근 후 AI 실험실(퇴근 연구원) | 12/28
+hyub33 | iamblogerr | 일잘러의 AI·IT 노트(일잘러노트) | 12/28
+hyub33 | hwandam77 | 환담 AI 정보 블로그(환담) | 12/28
+hyub33 | gomtro | 토목인의 공구함(곰트로) | 12/28
+hyub33 | k5kun | 기어잇 오션(오션) | 12/28
