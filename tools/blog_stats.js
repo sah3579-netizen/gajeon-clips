@@ -61,4 +61,19 @@ globalThis.visitDaily = async (BLOG, DAY) => {
     return o;
   }, DAY);
 };
+// 매주 재방문(보기만): MON = 그 주 월요일. 끝난 주만 잰다. 이웃 수는 지난 주 값이 없어서 지금 값이다. 로그인 화면이면 'login'
+//   const W = await weekLoyal('sch733','2026-12-21');  // {revisit:0.82(%), sec:112(초), buddy:이웃 수}  못 잰 칸은 null
+globalThis.weekLoyal = async (BLOG, MON) => {
+  await openTab('https://blog.stat.naver.com/blog/visit/cv?blogId='+BLOG+'&isIE8=false'); await sleep(4000);
+  if (/nidlogin/.test(page.url())) return 'login';
+  const o = await page.evaluate(async (mon) => {
+    const one=async (p,id,col)=>{ for(let k=0;k<3;k++){ try{ const j=await (await fetch('/api/blog/'+p+'?timeDimension=WEEK&startDate='+mon+'&exclude=&_='+Date.now(),{credentials:'include'})).json();
+      const r=j.result.statDataList.find(x=>x.dataId===id).data.rows, i=r.date.indexOf(mon); return i<0?null:r[col][i]; }catch(e){ await new Promise(r=>setTimeout(r,500)); } } return null; };
+    return {revisit:await one('visit/revisit','revisit','total_p'), sec:await one('visit/averageDuration','averageDuration','total')};
+  }, MON);
+  await page.goto('https://m.blog.naver.com/'+BLOG); await sleep(2500);
+  o.buddy = await page.evaluate(async b=>{ try{ return (await (await fetch('/api/blogs/'+b)).json()).result.subscriberCount ?? null; }catch(e){ return null; } }, BLOG);
+  if (o.revisit!=null) o.revisit=Math.round(o.revisit*100)/100; if (o.sec!=null) o.sec=Math.round(o.sec);
+  return o;
+};
 console.log('blog_stats ok');
