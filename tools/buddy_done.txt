@@ -397,3 +397,4 @@ changup_number | zoozooboy2 | 안전아빠의 생활경제 | 12/28
 changup_number | jiji9575 | 즐거운 지지네 | 12/28
 changup_number | econuse | 경제의 쓸모 | 12/28
 changup_number | yhn956 | 틈의 기록. | 12/28
+changup_number | hck_insight | 허채캥의 인사이트 | 12/28
