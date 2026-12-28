@@ -180,3 +180,4 @@ changup-clips/clip/51 | 창업 클립 | https://clip.naver.com/contents?serviceT
 aiwork-blog/2026-12-28-제미나이-프로-무료-차이 | 예약 14:00 | 12/28 12:58 | https://blog.naver.com/hyub33/224533725755
 aiwork-blog/2026-12-28-AI여러개-단체방 | 예약 19:00 | 12/28 13:00 | https://blog.naver.com/hyub33/224533729005
 gajeon-clips/2026-12-28-뜬말-도시형아이젠 | 예약 19:00 | 12/28 14:28 | https://blog.naver.com/sch731/224533849652
+gajeon-clips/2026-12-28-레이캅침구청소기 | 예약 20:00 | 12/28 14:30 | https://blog.naver.com/sch731/224533852119
