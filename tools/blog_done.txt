@@ -190,3 +190,4 @@ apt-numbers/2026-12-29-단지-영통-신나무실5단지 | 예약 14:00 (지도 
 apt-numbers/2026-12-29-철도-위례신사선-역-11곳 | 예약 17:00 | 12/29 09:22 | https://blog.naver.com/sch733/224534918319
 changup-clips/2026-12-29-사장님자동화2-엑셀파일합치기 | 예약 13:00 | 12/29 11:46 | https://blog.naver.com/changup_number/224535123072
 changup-clips/2026-12-29-비교-떡볶이-4곳 | 예약 19:00 | 12/29 11:47 | https://blog.naver.com/changup_number/224535125129
+changup-clips/clip/55 | 창업 클립 | https://clip.naver.com/contents?serviceType=CLIP&seedMediaId=CF4FEA2AF0D267F50A7B18D00D22679809A4 | https://blog.naver.com/changup_number/224532352823 | 12/29 11:49
