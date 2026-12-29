@@ -192,3 +192,4 @@ changup-clips/2026-12-29-사장님자동화2-엑셀파일합치기 | 예약 13:0
 changup-clips/2026-12-29-비교-떡볶이-4곳 | 예약 19:00 | 12/29 11:47 | https://blog.naver.com/changup_number/224535125129
 changup-clips/clip/55 | 창업 클립 | https://clip.naver.com/contents?serviceType=CLIP&seedMediaId=CF4FEA2AF0D267F50A7B18D00D22679809A4 | https://blog.naver.com/changup_number/224532352823 | 12/29 11:49
 aiwork-blog/2026-12-29-유튜브-프리미엄-라이트-일반 | 예약 14:00 | 12/29 12:59 | https://blog.naver.com/hyub33/224535213849
+aiwork-blog/2026-12-29-클로드-사용량한도-따라잡기 | 예약 19:00 | 12/29 13:01 | https://blog.naver.com/hyub33/224535216879
