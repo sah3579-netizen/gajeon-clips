@@ -418,3 +418,8 @@ sch733 | star_1563 | 모닛의 잘먹고 잘살기(모닛) | 12/29
 sch733 | d555_living | 말덩이의 리빙관(말덩) | 12/29
 sch733 | cocosohyun | 인생은 즐거운 놀이(명랑한 어른이) | 12/29
 sch733 | hangkm0123-honestly | 한씨네의 우상향 라이프(한씨네) | 12/29
+changup_number | gmlcjf3617 | David's Today · 셰프의 F&B Lab | 12/29
+changup_number | 911o24 | 설탕토마토의 생존일기 | 12/29
+changup_number | cheers1118 | 경제적 자유 10년 프로젝트 | 12/29
+changup_number | shoh0110 | 평범한 직장인의 돈 이야기 | 12/29
+changup_number | traveler_ara | 부자공부 경제공부 기록 | 12/29
