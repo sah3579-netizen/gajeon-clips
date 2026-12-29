@@ -423,3 +423,8 @@ changup_number | 911o24 | 설탕토마토의 생존일기 | 12/29
 changup_number | cheers1118 | 경제적 자유 10년 프로젝트 | 12/29
 changup_number | shoh0110 | 평범한 직장인의 돈 이야기 | 12/29
 changup_number | traveler_ara | 부자공부 경제공부 기록 | 12/29
+hyub33 | duckneogul17 | 덕너굴의 AI 실무 교실(덕너굴) | 12/29
+hyub33 | bjofly | 새싹의 AI·노션 업무노트(새싹) | 12/29
+hyub33 | junjinbdw | 쭌이형 로그(NZC JUN) | 12/29
+hyub33 | ulman1128 | 먼저 만나는 세상, 꽃돼지 테크 라이프(초절정 꽃돼지) | 12/29
+hyub33 | mran2222 | Rany의 디지털 세상(Rany) | 12/29
