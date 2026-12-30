@@ -442,3 +442,4 @@ changup_number | joonpyun_ | 준혁의 장사노트 | 12/30
 changup_number | sgs005 | QLD하는 딩크부부 | 12/30
 changup_number | jh_0316_ | 취향대로 사는 중 | 12/30
 changup_number | gmltnrjdi | 월급쟁이의 공모주·재테크 일기 | 12/30
+changup_number | byura_lab | byura_lab님의 블로그 (뷰라다워) | 12/30
