@@ -472,3 +472,4 @@ changup_number | aj10003 | 투자공부 같이해봐요 | 12/31
 changup_number | inajn | eena 이나 | 12/31
 changup_number | impact_man | 매일 희망의 별에 불을 지펴라 !! | 12/31
 changup_number | eejee_ | 경제, 재테크 블로그 | 12/31
+changup_number | stusb | 극F 초보맘! | 12/31
