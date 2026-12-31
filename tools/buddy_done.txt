@@ -469,3 +469,4 @@ sch733 | daily-hj | 꼬마쀼네(진이) | 12/31
 sch733 | watermelon3425 | 우연한 하루(삼랑진감파이터) | 12/31
 sch733 | daily_dobby | 도비의 일상기록(월급받는도비) | 12/31
 changup_number | aj10003 | 투자공부 같이해봐요 | 12/31
+changup_number | inajn | eena 이나 | 12/31
