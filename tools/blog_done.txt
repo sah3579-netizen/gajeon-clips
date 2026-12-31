@@ -216,3 +216,4 @@ apt-numbers/2026-12-30-단지-기흥역센트럴푸르지오 | 예약 11:00 (지
 apt-numbers/2026-12-31-뜬말-경기남부광역철도-광교-역 | 예약 14:00 | 12/31 09:20 | https://blog.naver.com/sch733/224537672899
 apt-numbers/2026-12-31-뜬말-위과선-위례과천선-공고 | 예약 17:00 | 12/31 09:21 | https://blog.naver.com/sch733/224537674699
 changup-clips/2026-12-31-공고-경영안정바우처-마감 | 발행 | 12/31 11:46 | https://blog.naver.com/changup_number/224537881965
+changup-clips/2026-12-31-공고-자영업자-고용보험료-지원 | 예약 13:00 | 12/31 11:47 | https://blog.naver.com/changup_number/224537883734
