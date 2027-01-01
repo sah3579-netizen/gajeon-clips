@@ -76,4 +76,34 @@ globalThis.weekLoyal = async (BLOG, MON) => {
   if (o.revisit!=null) o.revisit=Math.round(o.revisit*100)/100; if (o.sec!=null) o.sec=Math.round(o.sec);
   return o;
 };
+// 터진 글 찾기(보기만, 하루 한 번). 끝 날짜까지 21일치를 읽어 '그 블로그 보통 글의 몇 배'로 고른다. 로그인 화면이면 'login'
+//   const P = await popFind('sch733','2027-01-01');
+//   P.base = 보통 글의 첫 사흘 조회(가운데 값, 사흘이 지난 글만) · P.n = 그때 센 글 수 · P.words = 최근 14일 들어온 검색어 20개
+//   P.hot  = 크게 터진 글: 첫 사흘이나 최근 이틀 조회가 보통의 5배 이상이고 50회 이상
+//   P.near = 조짐이 보이는 글: 보통의 3배 이상이고 12회 이상
+//   글마다 {id, day, title, f3:첫 사흘, two:최근 이틀, total:21일 합계, x:보통의 몇 배, from:{홈판,검색,그밖}(가장 많이 본 이틀의 %)}
+globalThis.popFind = async (BLOG, TO, DAYS=21) => {
+  const add=(d,n)=>{ const x=new Date(d+'T00:00:00Z'); x.setUTCDate(x.getUTCDate()+n); return x.toISOString().slice(0,10); };
+  const S = await statAll(BLOG, add(TO,1-DAYS), TO); if (S==='login') return S;
+  const all = Object.entries(S.posts).map(([id,p])=>{
+    const m=String(p.created).match(/(\d{4})\. ?(\d{1,2})\. ?(\d{1,2})/); if(!m) return null;
+    const day=m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'), on=k=>p.d[k]||0;
+    return {id, day, title:p.title, f3:on(day)+on(add(day,1))+on(add(day,2)), two:on(TO)+on(add(TO,-1)), total:Object.values(p.d).reduce((a,b)=>a+b,0), best:Object.entries(p.d).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0])};
+  }).filter(Boolean);
+  const old = all.filter(p=>p.day>=add(TO,1-DAYS) && add(p.day,2)<=TO).map(p=>p.f3).sort((a,b)=>a-b), n=old.length;
+  const base = n ? (n%2 ? old[(n-1)/2] : (old[n/2-1]+old[n/2])/2) : 0, ref=Math.max(base,1);
+  for (const p of all) p.x = Math.round(Math.max(p.f3,p.two)/ref*10)/10;
+  const big=p=>Math.max(p.f3,p.two), sort=(a,b)=>big(b)-big(a);
+  const hot=all.filter(p=>p.x>=5&&big(p)>=50).sort(sort), near=all.filter(p=>!hot.includes(p)&&p.x>=3&&big(p)>=12).sort(sort).slice(0,8);
+  const from = await page.evaluate(async list=>{
+    const kind=n=>/네이버 메인/.test(n)?'홈판':/검색|구글|Google|다음|Daum|Bing|빙/i.test(n)?'검색':'그밖', out={};
+    for (const [id,days] of list) { const k={홈판:0,검색:0,그밖:0};
+      for (const d of days) { try { const j=await (await fetch('/api/blog/article/referer/total?timeDimension=DATE&startDate='+d+'&contentId='+id+'&exclude=&_='+Date.now(),{credentials:'include'})).json();
+        const r=(j.result.statDataList.find(x=>x.dataId==='refererTotal').data||{}).rows; if(r) r.referrerDomain.forEach((name,i)=>{ if(name) k[kind(name)]+=r.cv[i]; }); } catch(e) {} }
+      const t=k.홈판+k.검색+k.그밖; out[id]=t?{홈판:Math.round(k.홈판/t*100),검색:Math.round(k.검색/t*100),그밖:Math.round(k.그밖/t*100)}:null; }
+    return out; }, [...hot,...near].map(p=>[p.id,p.best]));
+  for (const p of all) { p.from=from[p.id]; delete p.best; }
+  const since=add(TO,-13), words=Object.entries(S.q).map(([w,o])=>[w,Object.entries(o).reduce((a,[d,v])=>a+(d>=since?v:0),0)]).filter(x=>x[0]!=='기타'&&x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,20);
+  return {base, n, hot, near, words};
+};
 console.log('blog_stats ok');
