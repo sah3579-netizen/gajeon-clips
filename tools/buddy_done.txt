@@ -502,3 +502,4 @@ hyub33 | upwarddirection | 중년 아저씨의 일기장(아재) | 01/01
 hyub33 | chobc326 | 50대 대표의 AI 생존기(조대표) | 01/01
 hyub33 | daily_kevin | 케빈(dailykevin9) | 01/01
 hyub33 | hambara | 실패에서 성공까지 장길동 블로그(장길동) | 01/01
+hyub33 | happylife_0226 | IT초보의 디지털 1분 가이드(IT초보) | 01/01
