@@ -233,3 +233,4 @@ apt-numbers/2027-01-01-토지거래허가구역-아파트-사는-순서 | 예약
 changup-clips/2027-01-01-공고-고용보험-요율-2027 | 예약 13:00 | 01/01 11:46 | https://blog.naver.com/changup_number/224539176188
 changup-clips/2027-01-01-공고-온누리상품권-2027년 | 예약 19:00 | 01/01 11:48 | https://blog.naver.com/changup_number/224539177630
 aiwork-blog/2027-01-01-챗지피티-할인 | 예약 14:00 | 01/01 12:59 | https://blog.naver.com/hyub33/224539250528
+aiwork-blog/2027-01-01-맞춤법-검사-AI-107편 | 예약 19:00 | 01/01 13:01 | https://blog.naver.com/hyub33/224539252167
