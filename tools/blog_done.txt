@@ -250,3 +250,4 @@ changup-clips/2027-01-02-위생교육-온라인 | 예약 13:00 | 01/02 11:47 | h
 changup-clips/2026-12-31-동네9-익선동-식당 | 예약 19:00 (밀린 원고, 01/02) | 01/02 11:48 | https://blog.naver.com/changup_number/224540296615
 changup-clips/2026-12-31-사장님자동화4-네이버데이터랩 | 예약 16:00 | 01/02 12:04 (허브) | https://blog.naver.com/changup_number/224540312750
 aiwork-blog/2027-01-02-클로드-팀-요금제 | 예약 14:00 | 01/02 12:59 | https://blog.naver.com/hyub33/224540364427
+aiwork-blog/2027-01-02-유튜브-프리미엄-아이폰-웹으로-옮기기 | 예약 16:30 | 01/02 13:01 | https://blog.naver.com/hyub33/224540365895
