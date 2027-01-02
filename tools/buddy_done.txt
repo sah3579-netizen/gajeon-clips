@@ -518,3 +518,8 @@ sch733 | rinns47 | For my perfect days(린스데이) | 01/02
 sch733 | yereumdaum | 예름다움 | 01/02
 sch733 | ho9895597 | 도담이 똘랑이네 | 01/02
 sch733 | icewithmelon | 30대 직장인 재개발 투자일기(메론빙수) | 01/02
+changup_number | startin28 | 뚜당뚜당 인생리뷰 | 01/02
+changup_number | zangbi77 | 50대 치킨집 사장 은퇴일기 | 01/02
+changup_number | dta5225 | 2019 카페머문 사업일기 | 01/02
+changup_number | woodybarnabas | 우디의 공간 | 01/02
+changup_number | j_shuri | 전국 축제·행사 일정을 가장먼저 소개하는 코니네 | 01/02
