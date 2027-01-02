@@ -530,3 +530,4 @@ hyub33 | dlrnltnr22 | AI로 일 줄이는 1인 사업자(dlrnltnr22) | 01/02
 hyub33 | to_every_where | Digital Draft(테크바이트) | 01/02
 sch731 | ejun__22 | 이쭌맘 | 01/02
 sch731 | jinju_zip | 진주집 | 01/02
+sch731 | angkohouse | 앵코맘 | 01/02
