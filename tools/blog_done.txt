@@ -247,3 +247,4 @@ apt-numbers/2027-01-02-뜬말-위과선-의왕-연장 | 예약 14:00 | 01/02 09:
 apt-numbers/2027-01-02-공고-전세보증료-지원-50만원 | 예약 17:00 | 01/02 09:21 | https://blog.naver.com/sch733/224540156534
 apt-numbers/2027-01-02-단지-동탄역롯데캐슬-84 | 예약 20:00 | 01/02 10:03 (허브) | https://blog.naver.com/sch733/224540191690
 changup-clips/2027-01-02-위생교육-온라인 | 예약 13:00 | 01/02 11:47 | https://blog.naver.com/changup_number/224540295164
+changup-clips/2026-12-31-동네9-익선동-식당 | 예약 19:00 (밀린 원고, 01/02) | 01/02 11:48 | https://blog.naver.com/changup_number/224540296615
