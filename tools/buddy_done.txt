@@ -523,3 +523,4 @@ changup_number | zangbi77 | 50대 치킨집 사장 은퇴일기 | 01/02
 changup_number | dta5225 | 2019 카페머문 사업일기 | 01/02
 changup_number | woodybarnabas | 우디의 공간 | 01/02
 changup_number | j_shuri | 전국 축제·행사 일정을 가장먼저 소개하는 코니네 | 01/02
+hyub33 | skydown77 | AI 직접 써 본 기록(AI 실험실) | 01/02
