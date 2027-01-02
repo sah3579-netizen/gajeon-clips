@@ -252,3 +252,4 @@ changup-clips/2026-12-31-사장님자동화4-네이버데이터랩 | 예약 16:0
 aiwork-blog/2027-01-02-클로드-팀-요금제 | 예약 14:00 | 01/02 12:59 | https://blog.naver.com/hyub33/224540364427
 aiwork-blog/2027-01-02-유튜브-프리미엄-아이폰-웹으로-옮기기 | 예약 16:30 | 01/02 13:01 | https://blog.naver.com/hyub33/224540365895
 aiwork-blog/2027-01-02-사진-모자이크-번호-20개 | 예약 19:00 | 01/02 13:02 | https://blog.naver.com/hyub33/224540367366
+changup-clips/재봤다/002 | 재봤다 클립 | https://clip.naver.com/contents?serviceType=CLIP&seedMediaId=65109AC47A8C24DE9A265B821C8C93A350C1 | 01/02 13:04
