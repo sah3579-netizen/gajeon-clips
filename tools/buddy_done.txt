@@ -526,3 +526,5 @@ changup_number | j_shuri | 전국 축제·행사 일정을 가장먼저 소개�
 hyub33 | skydown77 | AI 직접 써 본 기록(AI 실험실) | 01/02
 hyub33 | compass9 | 매일 기록하는 사람의 시선(글쓰는 다나 작가) | 01/02
 hyub33 | greenfj | 초록(초록) | 01/02
+hyub33 | dlrnltnr22 | AI로 일 줄이는 1인 사업자(dlrnltnr22) | 01/02
+hyub33 | to_every_where | Digital Draft(테크바이트) | 01/02
